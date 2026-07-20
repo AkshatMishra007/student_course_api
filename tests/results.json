@@ -1,0 +1,322 @@
+{
+    "generated_at": "2026-07-20 20:41:01.799526",
+    "summary": {
+        "total": 14,
+        "passed": 14,
+        "failed": 0,
+        "success_rate": 100.0
+    },
+    "results": [
+        {
+            "test_id": "TC001",
+            "description": "Create Valid User",
+            "endpoint": "/users",
+            "method": "POST",
+            "expected_status": 201,
+            "actual_status": 201,
+            "passed": true,
+            "response": {
+                "id": 1,
+                "name": "Akshat",
+                "email": "akshat@gmail.com",
+                "is_deleted": false,
+                "created_at": "2026-07-20T20:41:01.728358+05:30",
+                "updated_at": "2026-07-20T20:41:01.728358+05:30",
+                "courses": []
+            }
+        },
+        {
+            "test_id": "TC002",
+            "description": "Duplicate Email",
+            "endpoint": "/users",
+            "method": "POST",
+            "expected_status": 409,
+            "actual_status": 409,
+            "passed": true,
+            "response": {
+                "detail": "Duplicate email"
+            }
+        },
+        {
+            "test_id": "TC003",
+            "description": "Missing Name",
+            "endpoint": "/users",
+            "method": "POST",
+            "expected_status": 422,
+            "actual_status": 422,
+            "passed": true,
+            "response": {
+                "detail": [
+                    {
+                        "type": "missing",
+                        "loc": [
+                            "body",
+                            "name"
+                        ],
+                        "msg": "Field required",
+                        "input": {
+                            "email": "abc@gmail.com"
+                        }
+                    }
+                ]
+            }
+        },
+        {
+            "test_id": "TC004",
+            "description": "Missing Email",
+            "endpoint": "/users",
+            "method": "POST",
+            "expected_status": 422,
+            "actual_status": 422,
+            "passed": true,
+            "response": {
+                "detail": [
+                    {
+                        "type": "missing",
+                        "loc": [
+                            "body",
+                            "email"
+                        ],
+                        "msg": "Field required",
+                        "input": {
+                            "name": "Rahul"
+                        }
+                    }
+                ]
+            }
+        },
+        {
+            "test_id": "TC005",
+            "description": "Invalid Email Format",
+            "endpoint": "/users",
+            "method": "POST",
+            "expected_status": 422,
+            "actual_status": 422,
+            "passed": true,
+            "response": {
+                "detail": [
+                    {
+                        "type": "value_error",
+                        "loc": [
+                            "body",
+                            "email"
+                        ],
+                        "msg": "Value error, Invalid email format",
+                        "input": "rahulgmail.com",
+                        "ctx": {
+                            "error": {}
+                        }
+                    }
+                ]
+            }
+        },
+        {
+            "test_id": "TC006",
+            "description": "Name Too Short",
+            "endpoint": "/users",
+            "method": "POST",
+            "expected_status": 422,
+            "actual_status": 422,
+            "passed": true,
+            "response": {
+                "detail": [
+                    {
+                        "type": "string_too_short",
+                        "loc": [
+                            "body",
+                            "name"
+                        ],
+                        "msg": "String should have at least 2 characters",
+                        "input": "A",
+                        "ctx": {
+                            "min_length": 2
+                        }
+                    }
+                ]
+            }
+        },
+        {
+            "test_id": "TC007",
+            "description": "Empty Payload",
+            "endpoint": "/users",
+            "method": "POST",
+            "expected_status": 422,
+            "actual_status": 422,
+            "passed": true,
+            "response": {
+                "detail": [
+                    {
+                        "type": "missing",
+                        "loc": [
+                            "body",
+                            "name"
+                        ],
+                        "msg": "Field required",
+                        "input": {}
+                    },
+                    {
+                        "type": "missing",
+                        "loc": [
+                            "body",
+                            "email"
+                        ],
+                        "msg": "Field required",
+                        "input": {}
+                    }
+                ]
+            }
+        },
+        {
+            "test_id": "TC008",
+            "description": "Get All Users",
+            "endpoint": "/users",
+            "method": "GET",
+            "expected_status": 200,
+            "actual_status": 200,
+            "passed": true,
+            "response": [
+                {
+                    "id": 1,
+                    "name": "Akshat",
+                    "email": "akshat@gmail.com",
+                    "is_deleted": false,
+                    "created_at": "2026-07-20T20:41:01.728358+05:30",
+                    "updated_at": "2026-07-20T20:41:01.728358+05:30",
+                    "courses": []
+                }
+            ]
+        },
+        {
+            "test_id": "TC009",
+            "description": "Create Course",
+            "endpoint": "/courses",
+            "method": "POST",
+            "expected_status": 201,
+            "actual_status": 201,
+            "passed": true,
+            "response": {
+                "id": 1,
+                "course_name": "FastAPI",
+                "description": "Backend Framework",
+                "price": "4999.00",
+                "duration": 30,
+                "is_deleted": false,
+                "created_at": "2026-07-20T20:41:01.775783+05:30",
+                "updated_at": "2026-07-20T20:41:01.775783+05:30",
+                "users": []
+            }
+        },
+        {
+            "test_id": "TC010",
+            "description": "Duplicate Course",
+            "endpoint": "/courses",
+            "method": "POST",
+            "expected_status": 409,
+            "actual_status": 409,
+            "passed": true,
+            "response": {
+                "detail": "Duplicate course"
+            }
+        },
+        {
+            "test_id": "TC011",
+            "description": "Missing Course Name",
+            "endpoint": "/courses",
+            "method": "POST",
+            "expected_status": 422,
+            "actual_status": 422,
+            "passed": true,
+            "response": {
+                "detail": [
+                    {
+                        "type": "missing",
+                        "loc": [
+                            "body",
+                            "course_name"
+                        ],
+                        "msg": "Field required",
+                        "input": {
+                            "description": "Backend",
+                            "price": 1000,
+                            "duration": 20
+                        }
+                    }
+                ]
+            }
+        },
+        {
+            "test_id": "TC012",
+            "description": "Missing Duration",
+            "endpoint": "/courses",
+            "method": "POST",
+            "expected_status": 422,
+            "actual_status": 422,
+            "passed": true,
+            "response": {
+                "detail": [
+                    {
+                        "type": "missing",
+                        "loc": [
+                            "body",
+                            "duration"
+                        ],
+                        "msg": "Field required",
+                        "input": {
+                            "course_name": "Python",
+                            "description": "Language",
+                            "price": 3000
+                        }
+                    }
+                ]
+            }
+        },
+        {
+            "test_id": "TC013",
+            "description": "Missing Price",
+            "endpoint": "/courses",
+            "method": "POST",
+            "expected_status": 422,
+            "actual_status": 422,
+            "passed": true,
+            "response": {
+                "detail": [
+                    {
+                        "type": "missing",
+                        "loc": [
+                            "body",
+                            "price"
+                        ],
+                        "msg": "Field required",
+                        "input": {
+                            "course_name": "Python",
+                            "description": "Language",
+                            "duration": 20
+                        }
+                    }
+                ]
+            }
+        },
+        {
+            "test_id": "TC014",
+            "description": "Get All Courses",
+            "endpoint": "/courses",
+            "method": "GET",
+            "expected_status": 200,
+            "actual_status": 200,
+            "passed": true,
+            "response": [
+                {
+                    "id": 1,
+                    "course_name": "FastAPI",
+                    "description": "Backend Framework",
+                    "price": "4999.00",
+                    "duration": 30,
+                    "is_deleted": false,
+                    "created_at": "2026-07-20T20:41:01.775783+05:30",
+                    "updated_at": "2026-07-20T20:41:01.775783+05:30",
+                    "users": []
+                }
+            ]
+        }
+    ]
+}

@@ -1,0 +1,152 @@
+{
+    "tests": [
+        {
+            "id": "TC001",
+            "description": "Create Valid User",
+            "method": "POST",
+            "endpoint": "/users",
+            "payload": {
+                "name": "Akshat",
+                "email": "akshat@gmail.com"
+            },
+            "expected_status": 201
+        },
+        {
+            "id": "TC002",
+            "description": "Duplicate Email",
+            "method": "POST",
+            "endpoint": "/users",
+            "payload": {
+                "name": "Akshat",
+                "email": "akshat@gmail.com"
+            },
+            "expected_status": 409
+        },
+        {
+            "id": "TC003",
+            "description": "Missing Name",
+            "method": "POST",
+            "endpoint": "/users",
+            "payload": {
+                "email": "abc@gmail.com"
+            },
+            "expected_status": 422
+        },
+        {
+            "id": "TC004",
+            "description": "Missing Email",
+            "method": "POST",
+            "endpoint": "/users",
+            "payload": {
+                "name": "Rahul"
+            },
+            "expected_status": 422
+        },
+        {
+            "id": "TC005",
+            "description": "Invalid Email Format",
+            "method": "POST",
+            "endpoint": "/users",
+            "payload": {
+                "name": "Rahul",
+                "email": "rahulgmail.com"
+            },
+            "expected_status": 422
+        },
+        {
+            "id": "TC006",
+            "description": "Name Too Short",
+            "method": "POST",
+            "endpoint": "/users",
+            "payload": {
+                "name": "A",
+                "email": "a@gmail.com"
+            },
+            "expected_status": 422
+        },
+        {
+            "id": "TC007",
+            "description": "Empty Payload",
+            "method": "POST",
+            "endpoint": "/users",
+            "payload": {},
+            "expected_status": 422
+        },
+        {
+            "id": "TC008",
+            "description": "Get All Users",
+            "method": "GET",
+            "endpoint": "/users",
+            "expected_status": 200
+        },
+        {
+            "id": "TC009",
+            "description": "Create Course",
+            "method": "POST",
+            "endpoint": "/courses",
+            "payload": {
+                "course_name": "FastAPI",
+                "description": "Backend Framework",
+                "price": 4999,
+                "duration": 30
+            },
+            "expected_status": 201
+        },
+        {
+            "id": "TC010",
+            "description": "Duplicate Course",
+            "method": "POST",
+            "endpoint": "/courses",
+            "payload": {
+                "course_name": "FastAPI",
+                "description": "Backend Framework",
+                "price": 4999,
+                "duration": 30
+            },
+            "expected_status": 409
+        },
+        {
+            "id": "TC011",
+            "description": "Missing Course Name",
+            "method": "POST",
+            "endpoint": "/courses",
+            "payload": {
+                "description": "Backend",
+                "price": 1000,
+                "duration": 20
+            },
+            "expected_status": 422
+        },
+        {
+            "id": "TC012",
+            "description": "Missing Duration",
+            "method": "POST",
+            "endpoint": "/courses",
+            "payload": {
+                "course_name": "Python",
+                "description": "Language",
+                "price": 3000
+            },
+            "expected_status": 422
+        },
+        {
+            "id": "TC013",
+            "description": "Missing Price",
+            "method": "POST",
+            "endpoint": "/courses",
+            "payload": {
+                "course_name": "Python",
+                "description": "Language",
+                "duration": 20
+            },
+            "expected_status": 422
+        },
+        {
+            "id": "TC014",
+            "description": "Get All Courses",
+            "method": "GET",
+            "endpoint": "/courses",
+            "expected_status": 200
+        }
+    ]
+}
